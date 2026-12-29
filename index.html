@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2027, Bristy! ✨🎆</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            /* Animated Cute Pastel & Aesthetic Gradient */
+            background: linear-gradient(-45deg, #fce7f3, #e0f2fe, #f3e8ff, #ffe4e6, #dcfce7);
+            background-size: 400% 400%;
+            animation: gradientBG 12s ease infinite;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating Aesthetic Background Bubbles */
+        .bg-bubble {
+            position: fixed;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(4px);
+            pointer-events: none;
+            z-index: 1;
+            animation: floatBubble 14s infinite ease-in-out alternate;
+        }
+        .b1 { width: 140px; height: 140px; top: 8%; left: 10%; animation-duration: 11s; }
+        .b2 { width: 190px; height: 190px; bottom: 10%; right: 8%; animation-duration: 15s; background: rgba(251, 207, 232, 0.35); }
+        .b3 { width: 110px; height: 110px; top: 65%; left: 12%; animation-duration: 13s; background: rgba(186, 230, 253, 0.4); }
+        .b4 { width: 95px; height: 95px; top: 15%; right: 15%; animation-duration: 10s; background: rgba(233, 213, 255, 0.45); }
+
+        @keyframes floatBubble {
+            0% { transform: translateY(0px) translateX(0px) scale(1); }
+            100% { transform: translateY(-30px) translateX(20px) scale(1.08); }
+        }
+
+        /* Canvas for Real Fireworks */
+        #fireworksCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 15;
+        }
+
+        /* Floating Music Control Button */
+        .music-toggle {
+            position: fixed;
+            top: 18px;
+            right: 18px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            border: 2px solid #fbcfe8;
+            color: #db2777;
+            padding: 8px 14px;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            z-index: 30;
+            box-shadow: 0 6px 15px rgba(236, 72, 153, 0.15);
+            display: none;
+            align-items: center;
+            gap: 6px;
+            transition: transform 0.2s;
+        }
+        .music-toggle:hover {
+            transform: scale(1.06);
+        }
+
+        /* Main Card Container */
+        .card-container {
+            width: 100%;
+            max-width: 410px;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border: 2.5px solid #ffffff;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(236, 72, 153, 0.18), 0 10px 25px rgba(56, 189, 248, 0.15);
+            padding: 34px 26px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            overflow: hidden;
+        }
+
+        /* Decorative Soft Corner Glows */
+        .card-container::before {
+            content: '';
+            position: absolute;
+            top: -40px;
+            left: -40px;
+            width: 120px;
+            height: 120px;
+            background: #fbcfe8;
+            border-radius: 50%;
+            opacity: 0.55;
+            z-index: 0;
+        }
+        .card-container::after {
+            content: '';
+            position: absolute;
+            bottom: -40px;
+            right: -40px;
+            width: 120px;
+            height: 120px;
+            background: #bae6fd;
+            border-radius: 50%;
+            opacity: 0.55;
+            z-index: 0;
+        }
+
+        /* Entry Screen */
+        .entry-screen {
+            position: relative;
+            z-index: 1;
+            padding: 15px 0;
+        }
+        .year-pill {
+            display: inline-block;
+            background: linear-gradient(90deg, #fce7f3, #e0f2fe);
+            color: #db2777;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            padding: 6px 16px;
+            border-radius: 20px;
+            margin-bottom: 14px;
+            border: 1px solid #fbcfe8;
+        }
+        .gift-icon {
+            font-size: 70px;
+            margin-bottom: 14px;
+            display: inline-block;
+            animation: bounceGift 2s infinite ease-in-out;
+        }
+        @keyframes bounceGift {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-10px) rotate(-6deg); }
+            75% { transform: translateY(-6px) rotate(6deg); }
+        }
+        .entry-title {
+            color: #1e293b;
+            font-size: 25px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+        .entry-sub {
+            color: #64748b;
+            font-size: 14.5px;
+            margin-bottom: 26px;
+            line-height: 1.5;
+        }
+        .open-btn {
+            background: linear-gradient(135deg, #ec4899 0%, #a855f7 50%, #0ea5e9 100%);
+            color: #ffffff;
+            border: none;
+            padding: 14px 30px;
+            font-size: 15.5px;
+            font-weight: 700;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(236, 72, 153, 0.35);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .open-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 30px rgba(14, 165, 233, 0.45);
+        }
+
+        /* Story / Multi-Message Screen */
+        .story-screen {
+            display: none;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Progress Bar & Counter */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #94a3b8;
+        }
+        .page-badge {
+            background: #f1f5f9;
+            color: #ec4899;
+            padding: 4px 10px;
+            border-radius: 12px;
+        }
+        .progress-track {
+            width: 100%;
+            height: 6px;
+            background: #f1f5f9;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 5.88%;
+            background: linear-gradient(90deg, #f472b6, #a855f7, #38bdf8);
+            border-radius: 10px;
+            transition: width 0.4s ease;
+        }
+
+        /* Message Card Animation */
+        .msg-stage {
+            min-height: 230px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .animate-slide {
+            animation: cardPopIn 0.65s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        @keyframes cardPopIn {
+            0% {
+                opacity: 0;
+                transform: translateY(22px) scale(0.92);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .msg-emoji {
+            font-size: 46px;
+            margin-bottom: 12px;
+            animation: floatEmoji 2.2s ease-in-out infinite;
+        }
+        @keyframes floatEmoji {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-7px); }
+        }
+
+        .msg-title {
+            font-size: 20px;
+            font-weight: 800;
+            background: linear-gradient(90deg, #ec4899, #8b5cf6, #0284c7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+        }
+
+        .msg-box {
+            width: 100%;
+            background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+            border: 1.5px dashed #cbd5e1;
+            border-radius: 20px;
+            padding: 20px 18px;
+            box-shadow: 0 6px 18px rgba(148, 163, 184, 0.1);
+            margin-bottom: 22px;
+        }
+        .msg-text {
+            color: #334155;
+            font-size: 16.5px;
+            line-height: 1.65;
+            font-weight: 600;
+        }
+
+        /* Next Button & Footer */
+        .next-btn {
+            background: linear-gradient(135deg, #f472b6 0%, #38bdf8 100%);
+            color: #ffffff;
+            border: none;
+            padding: 12px 34px;
+            font-size: 15.5px;
+            font-weight: 700;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(244, 114, 182, 0.35);
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .next-btn:hover {
+            transform: scale(1.06);
+            box-shadow: 0 10px 25px rgba(56, 189, 248, 0.45);
+        }
+
+        .sender-footer {
+            margin-top: 16px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #64748b;
+        }
+        .sender-footer span {
+            color: #ec4899;
+            font-weight: 800;
+        }
+
+        /* Flying Butterflies */
+        .butterfly {
+            position: fixed;
+            bottom: -40px;
+            pointer-events: none;
+            z-index: 20;
+            animation: flyUp linear forwards;
+        }
+        @keyframes flyUp {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg) scale(0.8);
+                opacity: 1;
+            }
+            30% {
+                transform: translateY(-30vh) translateX(25px) rotate(15deg) scale(1.05);
+            }
+            65% {
+                transform: translateY(-70vh) translateX(-25px) rotate(-15deg) scale(1.1);
+            }
+            100% {
+                transform: translateY(-115vh) translateX(15px) rotate(10deg) scale(0.9);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Background Song File (Make sure the file in GitHub is named song.mp3) -->
+<audio id="bgMusic" src="song.mp3" loop preload="auto"></audio>
+
+<!-- Music Play/Pause Button -->
+<button class="music-toggle" id="musicToggle" onclick="toggleMusic()">🎵 Playing</button>
+
+<!-- Cute Floating Background Bubbles -->
+<div class="bg-bubble b1"></div>
+<div class="bg-bubble b2"></div>
+<div class="bg-bubble b3"></div>
+<div class="bg-bubble b4"></div>
+
+<!-- Fireworks Canvas -->
+<canvas id="fireworksCanvas"></canvas>
+
+<div class="card-container">
+    <!-- Entry Screen -->
+    <div class="entry-screen" id="entryScreen">
+        <div class="year-pill">✨ HAPPY NEW YEAR 2027 ✨</div>
+        <div class="gift-icon">🎁</div>
+        <div class="entry-title">For My Bestie, Bristy 🦋</div>
+        <div class="entry-sub">
+            I made a little 17-page New Year surprise just for you. Turn up your volume & tap below! 💌🔊
+        </div>
+        <button class="open-btn" onclick="startJourney()">Tap to Open Surprise 🎆</button>
+    </div>
+
+    <!-- Multi-Page Story Screen -->
+    <div class="story-screen" id="storyScreen">
+        <div class="top-bar">
+            <span>For Bristy 🦋</span>
+            <span class="page-badge" id="pageCounter">1 / 17</span>
+        </div>
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="msg-stage" id="msgStage">
+            <div class="msg-emoji" id="msgEmoji">🎉</div>
+            <div class="msg-title" id="msgTitle">Happy New Year, Bristy!</div>
+            <div class="msg-box">
+                <p class="msg-text" id="msgText"></p>
+            </div>
+        </div>
+
+        <button class="next-btn" id="nextBtn" onclick="nextMessage()">Next ✨ ➔</button>
+
+        <div class="sender-footer">— From <span>Rafi</span> 🩵</div>
+    </div>
+</div>
+
+<script>
+    const messages = [
+        {
+            emoji: "🎆✨",
+            title: "Happy New Year 2027, Bristy!",
+            text: "May this new year bring endless smiles, peaceful days, and all the happiness your heart deserves. No matter how many years pass, you will always stay one of my favorite people! 🤍🦋✨"
+        },
+        {
+            emoji: "😭🖤",
+            title: "My Bestie...",
+            text: "Happy new year my kuchii puchii bsf 😭🖤"
+        },
+        {
+            emoji: "🙃💗",
+            title: "Best Part of 2026",
+            text: "2026 has ended, but you are the best person I met this year. 🙃💗"
+        },
+        {
+            emoji: "🫠🖤",
+            title: "Always Grateful",
+            text: "I wanna say Thank You for being with me when I was at my lowest 🫠🖤"
+        },
+        {
+            emoji: "🤍🌸",
+            title: "Thank You...",
+            text: "Thank You for caring about me 🫠🖤"
+        },
+        {
+            emoji: "🦋✨",
+            title: "Thank You...",
+            text: "Thank You for supporting 🫠🖤"
+        },
+        {
+            emoji: "😭💗",
+            title: "Cutest Bestie",
+            text: "Thank You for being my cutest best friend 😭💗🖤"
+        },
+        {
+            emoji: "😪💗",
+            title: "A Little Confession...",
+            text: "And Sorry if I hurted you somehow 😪😭💗"
+        },
+        {
+            emoji: "🥺🤍",
+            title: "I'm Sorry...",
+            text: "Sorry for being rude sometimes"
+        },
+        {
+            emoji: "🙏🏽💗",
+            title: "I'm Sorry...",
+            text: "Sorry for questioning too much 😭💗🙏🏽"
+        },
+        {
+            emoji: "🌸💫",
+            title: "I'm Sorry...",
+            text: "Sorry for the misunderstandings"
+        },
+        {
+            emoji: "🤍✨",
+            title: "From My Heart...",
+            text: "Sorry for everything"
+        },
+        {
+            emoji: "😭🖤",
+            title: "So Lucky to Have You",
+            text: "I'm grateful to have a best friend like youu.. kuchii puchii 😭💗🖤"
+        },
+        {
+            emoji: "🌟🖤",
+            title: "Wishes for 2027",
+            text: "Tmr 2027 sal onk onk bhlo katok 🫠🖤"
+        },
+        {
+            emoji: "🙃🤗",
+            title: "Get Ready for 2027!",
+            text: "And 2026 shal e amk sojjo korar jonno special Tnx 🙃 ar 2027 e ow sojjo korar jonno ready thko🙃🤗"
+        },
+        {
+            emoji: "😩💗",
+            title: "Forever Special",
+            text: "You are not only my besssstesstt friend .. You are my Jaan ka Tukraa 😩💗🖤"
+        },
+        {
+            emoji: "🎆🤗",
+            title: "Cheers to 2027! 🎉",
+            text: "Happy new year again to you kuchii puchii 🤗💗🖤"
+        }
+    ];
+
+    let currentIndex = 0;
+    let audioCtx = null;
+    const bgMusic = document.getElementById('bgMusic');
+    const musicToggle = document.getElementById('musicToggle');
+
+    function toggleMusic() {
+        if (bgMusic.paused) {
+            bgMusic.play();
+            musicToggle.innerText = "🎵 Playing";
+        } else {
+            bgMusic.pause();
+            musicToggle.innerText = "🔇 Muted";
+        }
+    }
+
+    function playFireworkSound() {
+        try {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            [0, 0.35, 0.75].forEach((delay) => {
+                setTimeout(() => {
+                    const bufferSize = audioCtx.sampleRate * 0.9;
+                    const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                    const data = buffer.getChannelData(0);
+                    for (let i = 0; i < bufferSize; i++) {
+                        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audioCtx.sampleRate * 0.18));
+                    }
+
+                    const noise = audioCtx.createBufferSource();
+                    noise.buffer = buffer;
+
+                    const filter = audioCtx.createBiquadFilter();
+                    filter.type = 'lowpass';
+                    filter.frequency.setValueAtTime(900, audioCtx.currentTime);
+                    filter.frequency.exponentialRampToValueAtTime(120, audioCtx.currentTime + 0.8);
+
+                    const gain = audioCtx.createGain();
+                    gain.gain.setValueAtTime(0.45, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.85);
+
+                    noise.connect(filter);
+                    filter.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    noise.start();
+                }, delay * 1000);
+            });
+        } catch (e) {}
+    }
+
+    function playClickPop() {
+        try {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(520, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.12);
+
+            gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.12);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.13);
+        } catch (e) {}
+    }
+
+    function startJourney() {
+        document.getElementById('entryScreen').style.display = 'none';
+        document.getElementById('storyScreen').style.display = 'block';
+        
+        // Start Background Song
+        musicToggle.style.display = 'flex';
+        bgMusic.volume = 0.65;
+        bgMusic.play().catch(() => {
+            musicToggle.innerText = "🔇 Tap to Play";
+        });
+
+        renderMessage(0);
+        triggerFireworksWithSound();
+        spawnButterflies(14);
+    }
+
+    function nextMessage() {
+        if (currentIndex < messages.length - 1) {
+            currentIndex++;
+            playClickPop();
+            renderMessage(currentIndex);
+            spawnButterflies(8);
+
+            if (currentIndex === messages.length - 1) {
+                triggerFireworksWithSound();
+                spawnButterflies(22);
+                const btn = document.getElementById('nextBtn');
+                btn.innerHTML = "Replay Celebration 🎆🔄";
+                btn.onclick = function() {
+                    triggerFireworksWithSound();
+                    spawnButterflies(18);
+                };
+            }
+        }
+    }
+
+    function renderMessage(index) {
+        const item = messages[index];
+        const stage = document.getElementById('msgStage');
+        
+        stage.classList.remove('animate-slide');
+        void stage.offsetWidth; 
+        stage.classList.add('animate-slide');
+
+        document.getElementById('msgEmoji').innerText = item.emoji;
+        document.getElementById('msgTitle').innerText = item.title;
+        document.getElementById('msgText').innerText = item.text;
+        document.getElementById('pageCounter').innerText = `${index + 1} / ${messages.length}`;
+        
+        const percent = ((index + 1) / messages.length) * 100;
+        document.getElementById('progressFill').style.width = percent + '%';
+    }
+
+    function spawnButterflies(count) {
+        const icons = ['🦋', '💗', '🌸', '✨', '🦋', '🩵', '🖤'];
+        for (let i = 0; i < count; i++) {
+            setTimeout(() => {
+                const b = document.createElement('div');
+                b.classList.add('butterfly');
+                b.innerText = icons[Math.floor(Math.random() * icons.length)];
+                b.style.left = Math.random() * 94 + 'vw';
+                b.style.fontSize = (Math.random() * 14 + 18) + 'px';
+                const duration = Math.random() * 2.5 + 3.2;
+                b.style.animationDuration = duration + 's';
+                document.body.appendChild(b);
+
+                setTimeout(() => b.remove(), duration * 1000);
+            }, i * 130);
+        }
+    }
+
+    const canvas = document.getElementById('fireworksCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let animRunning = false;
+
+    function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    class Particle {
+        constructor(x, y, color) {
+            this.x = x;
+            this.y = y;
+            this.color = color;
+            const angle = Math.random() * Math.PI * 2;
+            const speed = Math.random() * 5.5 + 1.5;
+            this.vx = Math.cos(angle) * speed;
+            this.vy = Math.sin(angle) * speed;
+            this.alpha = 1;
+            this.decay = Math.random() * 0.015 + 0.012;
+            this.size = Math.random() * 3.5 + 1.5;
+        }
+        update() {
+            this.vx *= 0.97;
+            this.vy *= 0.97;
+            this.vy += 0.04;
+            this.x += this.vx;
+            this.y += this.vy;
+            this.alpha -= this.decay;
+        }
+        draw() {
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, this.alpha);
+            ctx.fillStyle = this.color;
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+        }
+    }
+
+    function burstFirework(x, y) {
+        const colors = ['#ec4899', '#38bdf8', '#f59e0b', '#a855f7', '#fb7185', '#10b981'];
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        for (let i = 0; i < 55; i++) {
+            particles.push(new Particle(x, y, color));
+        }
+    }
+
+    function loopFireworks() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = particles.length - 1; i >= 0; i--) {
+            particles[i].update();
+            particles[i].draw();
+            if (particles[i].alpha <= 0) {
+                particles.splice(i, 1);
+            }
+        }
+        if (particles.length > 0) {
+            requestAnimationFrame(loopFireworks);
+        } else {
+            animRunning = false;
+        }
+    }
+
+    function triggerFireworksWithSound() {
+        playFireworkSound();
+        for (let i = 0; i < 7; i++) {
+            setTimeout(() => {
+                const rx = Math.random() * canvas.width * 0.75 + canvas.width * 0.12;
+                const ry = Math.random() * canvas.height * 0.45 + canvas.height * 0.1;
+                burstFirework(rx, ry);
+                if (!animRunning) {
+                    animRunning = true;
+                    loopFireworks();
+                }
+            }, i * 280);
+        }
+    }
+</script>
+
+</body>
+</html>
